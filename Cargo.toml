@@ -124,6 +124,10 @@ rouille = { version = "3.6", optional = true, default-features = false, features
   "ssl",
 ] }
 syslog = { version = "6", optional = true }
+# Only here to turn on "log": rouille disables tiny_http's default features.
+tiny_http = { version = "0.12.2", optional = true, default-features = false, features = [
+  "log",
+] }
 version-compare = { version = "0.1.1", optional = true }
 
 [dev-dependencies]
@@ -211,6 +215,7 @@ dist-server = [
   "reqwest",
   "rouille",
   "syslog",
+  "tiny_http",
   "version-compare",
 ]
 # Enables dist tests with external requirements
