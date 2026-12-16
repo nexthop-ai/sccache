@@ -84,7 +84,7 @@ fn rust_compile(tmpdir: &Path, sccache_cfg_path: &Path, sccache_cached_cfg_path:
         [dependencies]
         # Newer libc reaches modules via `#[path]` attributes containing `..`, which
         # pkg::simplify_path normalizes away, so the build server can't open them and
-        # the crate compiles locally. https://github.com/mozilla/sccache/issues/3031
+        # the crate compiles locally. Client fix: https://github.com/mozilla/sccache/pull/3033
         libc = "=0.2.169""#,
     );
     write_source(
